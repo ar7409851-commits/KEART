@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEART</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff; /* White text for contrast against video */
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Video Styles */
+        #background-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            background-size: cover;
+            filter: brightness(0.6); /* Darken video for text readability */
+            object-fit: cover; /* Ensure video covers the entire area without distortion */
+        }
+        /* End Background Video Styles */
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark background for content */
+            backdrop-filter: blur(8px); /* Frosted glass effect */
+            padding: 50px 70px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.3); /* Light border */
+        }
+        h1 {
+            font-family: 'Pacifico', cursive; /* Elegant, flowing font for app name */
+            color: #ffcccc; /* Soft pink for title */
+            margin-bottom: 40px; /* Increased margin after title as paragraph is removed */
+            font-size: 4.5em; /* Large app name */
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+        }
+        /* Removed the <p> tag styles as paragraph is removed */
+        
+        #goButton {
+            background: linear-gradient(45deg, #ff4d4d, #ffa0a0); /* Red gradient for button */
+            color: white;
+            padding: 20px 60px;
+            border: none;
+            border-radius: 60px; /* More rounded, pill-shaped */
+            font-size: 2.2em; /* Larger button text */
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smooth animation */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #goButton:hover {
+            background: linear-gradient(45deg, #ff6b6b, #ffb3b3);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+        }
+        #goButton:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Button heart icon */
+        #goButton .heart-icon {
+            font-size: 1.5em; /* Adjust heart size relative to button text */
+            animation: pulse 1.5s infinite; /* Heart pulsing animation */
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hidden audio element */
+        audio {
+            display: none;
+        }
+
+        #messageDisplay {
+            margin-top: 35px;
+            color: #ffcccc;
+            font-size: 1.3em;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        #messageDisplay.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline id="background-video">
+        <!-- New, more reliable example video link.
+             Replace this with YOUR direct .mp4 video link if you have one. -->
+        <source src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        <h1>KEART</h1>
+        <!-- Removed the <p> tag as per your request -->
+        <button id="goButton">
+            I <span class="heart-icon">❤️</span> U
+        </button>
+
+        <div id="messageDisplay"></div>
+
+        <!-- The audio element. -->
+        <audio id="myAudio" src="" preload="auto"></audio>
+    </div>
+
+    <script>
+        const goButton = document.getElementById('goButton');
+        const myAudio = document.getElementById('myAudio');
+        const messageDisplay = document.getElementById('messageDisplay');
+
+        // আপনার নতুন ড্রপবক্স সাউন্ড ফাইলের লিংক এখানে দিন
+        const dropboxLink = "https://www.dropbox.com/scl/fi/c7vb37ubnznelzc9fl2mw/lv_0_20260213231328.mp3?rlkey=yclixnnpk8pk5y5mklztl6c11&raw=1"; 
+        // আমি আপনার দেওয়া লিংকে ?raw=1 যোগ করে দিয়েছি।
+
+        myAudio.src = dropboxLink;
+
+        goButton.addEventListener('click', () => {
+            if (myAudio.paused) {
+                myAudio.load(); // Ensure audio is loaded properly
+                myAudio.play()
+                    .then(() => {
+                        messageDisplay.textContent = 'ভালোবাসার সুর প্লে হচ্ছে...';
+                        messageDisplay.classList.add('show');
+                        console.log('সাউন্ড প্লে হচ্ছে!');
+                    })
+                    .catch(error => {
+                        messageDisplay.textContent = 'সাউন্ড প্লে করতে পারিনি। ব্রাউজারের অনুমতি/লিংকের সমস্যা।';
+                        messageDisplay.classList.add('show');
+                        console.error('সাউন্ড প্লে করতে সমস্যা হয়েছে:', error);
+                    });
+            } else {
+                myAudio.pause();
+                myAudio.currentTime = 0; // Reset to start
+                messageDisplay.textContent = 'সুর বন্ধ করা হলো।';
+                messageDisplay.classList.add('show');
+            }
+            // Hide message after a few seconds
+            setTimeout(() => {
+                messageDisplay.classList.remove('show');
+            }, 3000); 
+        });
+
+        // Optional: Show a message when audio finishes
+        myAudio.addEventListener('ended', () => {
+            messageDisplay.textContent = 'বার্তাটি শেষ হয়েছে।';
+            messageDisplay.classList.add('show');
+            setTimeout(() => {
+                messageDisplay.classList.remove('show');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
